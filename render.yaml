@@ -1,0 +1,17 @@
+﻿services:
+  - type: web
+    name: daemio-backend
+    runtime: python
+    plan: starter
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: AICREDITS_API_KEY
+        sync: false
+      - key: DAEMIO_BASE_URL
+        value: https://api.aicredits.in/v1
+      - key: DAEMIO_MODEL
+        value: openai/gpt-oss-120b
+      - key: ALLOWED_ORIGINS
+        value: https://daemiowalltech.com,https://www.daemiowalltech.com
